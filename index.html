@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kuis Profil Perencana</title>
+  <!-- Fonts: Grotesk for UI/heading, Montserrat for deskripsi -->
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root{
+      --bg:#f1f2f6;
+      --card:#ffffff;
+      --ink:#0e3B43;
+      --muted:#475569;
+      --brand:#00ABBC; /* light blue */
+      --brand-ink:#101111;
+      --ring:#f0c808;
+      --radius:20px;
+      --max:95%;
+    }
+    *{box-sizing:border-box}
+    html,body{min-height:100%;}
+    body{
+      margin:0; background:var(--bg); color:var(--ink);
+      font-family:"Space Grotesk", system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      line-height:1.4;
+    }
+    .wrap{max-width:var(--max); margin:0 auto; padding:24px}
+    header{display:flex; align-items:center; gap:14px; margin-bottom:18px}
+    header .logo{width:44px; height:44px; border-radius:12px; background:linear-gradient(135deg,#dff0ff,#ffffff); display:grid; place-items:center; box-shadow:0 6px 24px rgba(3,27,78,.12)}
+    header h1{font-size:clamp(22px,2.8vw,34px); margin:0; letter-spacing:.2px}
+
+    .card{
+      background:var(--card);
+      border-radius:var(--radius);
+      box-shadow:0 10px 34px rgba(2, 29, 78, .10);
+      overflow:hidden;
+      border:1px solid #e8edf4;
+    }
+    .page{display:none}
+    .page.active{display:block}
+
+    .hero{display:grid; grid-template-columns:1fr; gap:0 }
+    .hero img{width:100%; height:1500px; object-fit:cover}
+    .hero .inner{padding:24px}
+    .eyebrow{font:600 12px/1 "Space Grotesk"; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); justify-content:center; }
+    .lead{font:700 clamp(22px,3.2vw,36px)/1.2 "Space Grotesk"; margin:.3rem 0 1rem}
+    .desc{font:400 clamp(15px,1.5vw,17px)/1.7 "Montserrat", ui-sans-serif; color:var(--muted)}
+
+    .actions{display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:18px }
+    .btn{appearance:none; border:0; cursor:pointer; padding:12px 18px; border-radius:14px; font:700 30px "Space Grotesk"; background:var(--brand); color:var(--brand-ink); box-shadow:0 6px 18px rgba(34,123,255,.18); transition:transform .04s ease, box-shadow .2s ease}
+    .btn:hover{transform:translateY(-1px)}
+    .btn:active{transform:translateY(0)}
+    .btn.secondary{background:#eef6ff; color:#0e3B43}
+    .btn.ghost{background:transparent; border:1px dashed #00ABBC; color:#0e3B43}
+
+    .qwrap{padding:20px}
+    .qhead{display:flex; align-items:flex-start; justify-content:space-between; gap:12px}
+    .qno{font:700 14px "Space Grotesk"; letter-spacing:.18em; color:var(--muted)}
+    .qtitle{font:700 clamp(25px,2.3vw,24px)/1.3 "Space Grotesk"; margin:.2rem 0 .8rem}
+
+    .options{display:grid; gap:12px; margin:10px 0 6px}
+    .opt{display:flex; align-items:flex-start; gap:12px; padding:14px; border:1.5px solid #e7eef7; border-radius:16px; background:#fff; cursor:pointer; transition:border-color .15s ease, box-shadow .2s ease}
+    .opt:hover{border-color:#00ABBC}
+    .opt input[type="radio"]:checked ~ .alpha,
+.opt input[type="radio"]:checked ~ .otxt,
+.opt input[type="radio"]:checked {
+  background: #f0c808;
+}
+
+.opt input[type="radio"]:checked ~ .alpha,
+.opt input[type="radio"]:checked ~ .otxt {
+  font-weight: bold;
+}
+
+    .opt input{margin-top:3px}
+    .alpha{flex:0 0 auto; width:28px; height:28px; border-radius:8px; display:grid; place-items:center; background:#eef6ff; font:700 18px "Space Grotesk"; color:#0b4a7d}
+    .otxt{font:400 25px/1.5 "Montserrat"}
+
+    .nav{display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:18px}
+
+    .grid{display:grid; gap:18px}
+    .grid.cols-2{grid-template-columns:1fr}
+    .grid.cols-4{grid-template-columns:1fr}
+
+    .scenario{border:1px solid #e7eef7; border-radius:16px; overflow:hidden; background:#fff}
+    .scenario img{width:100%; height:700px; object-fit:cover}
+    .scenario .body{padding:16px}
+    .scenario h4{margin:0 0 8px; font:700 18px/1.3 "Space Grotesk"}
+    .scenario p{margin:0; font:400 18px/1.6 "Montserrat"; color:var(--muted)}
+
+    .result{display:grid; grid-template-columns:1fr; gap:16px}
+    .result img{width:428px; height:550px;  justify-self: center;  object-fit:cover; border-radius:18px }
+    .rtype{font:700 clamp(22px,2.8vw,30px)/1.2 "Space Grotesk"}
+    .rdesc{font:700 22px/1.75 "Montserrat"; color:var(--muted)}
+    .rextra{font:700 22px/1.75 "Montserrat"; color:var(--muted)}
+    .rextra ul{margin:8px 0 0 18px}
+
+    footer{color:#7b8ba1; font:400 12px "Montserrat"; text-align:center; padding:18px}
+
+    @media(min-width:820px){
+      .qgrid{display:grid; padding-top: 400px;
+  padding-left: 200px;  grid-template-columns:1.1fr .9fr}
+      .hero img{height:700px}
+      .grid.cols-2{grid-template-columns:1.1fr .9fr  padding-top: 400px;
+  padding-left: 200px; }
+      .grid.cols-4{grid-template-columns:repeat(4, 1fr)}
+      .result{padding-top: 400px; padding-bottom:200px; grid-template-columns:1.1fr .9fr }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo" aria-hidden="true">🌿</div>
+      <h1>Kuis Profil Perencana</h1>
+    </header>
+
+    <main class="card" id="app">
+
+      <!-- PAGE 1: LANDING -->
+      <section class="page active" id="page-landing" aria-labelledby="landing-title">
+        <div class="hero">
+          <img src="foresight.webp" alt="Ilustrasi foresight" />
+          <div class="inner">
+            <div class="eyebrow">8 Pertanyaan Kuis Profil Perencana</div>
+            <h2 class="lead" id="landing-title">Bagaimana Jika Kita Bisa Merancang Masa Depan Lestari di Tengah Ketidakpastian?</h2>
+            <div class="desc">
+<p><strong>Dunia berubah lebih cepat dari sebelumnya. Perencanaan yang hanya melihat data masa lalu seringkali tidak cukup untuk menghadapi tantangan masa depan—mulai dari krisis iklim, pergeseran ekonomi, hingga disrupsi teknologi. Kita tidak bisa lagi hanya bereaksi terhadap masalah; kita perlu menjadi arsitek yang merancang masa depan.</strong></p>
+
+              <h3 class="qtitle" style="margin-top:1rem">Apa itu Foresight?</h3>
+              <p>Foresight bukanlah bola kristal untuk meramal, melainkan <strong>metode terstruktur untuk membayangkan berbagai kemungkinan masa depan</strong> dengan mengidentifikasi sinyal-sinyal perubahan: tren yang sedang berlangsung, faktor kejutan (<em>wild cards</em>), dan sinyal-sinyal lemah yang masih tersembunyi. Tujuannya bukan untuk menjadi benar tentang masa depan, melainkan siap menghadapi apa pun yang terjadi.</p>
+           <p>Perencana perlu merancang <strong> yang tangguh dan adaptif.</strong> Tujuannya bukan untuk menjadi benar tentang masa depan, tetapi untuk menjadi <strong>siap</strong> menghadapi masa depan, apa pun yang terjadi.
+</p>
+ <p><strong>Foresight</strong> adalah metode terstruktur untuk membayangkan berbagai kemungkinan masa depan. Caranya bukan dengan meramal, tapi dengan mengidentifikasi sinyal-sinyal perubahan, seperti:</p>
+    <ul>
+     <strong><li>Tren yang sedang berlangsung</li>
+      <li>Faktor kejutan (<em>wild card</em>)</li>
+      <li>Sinyal-sinyal yang masih lemah dan tersembunyi</li></strong> 
+    </ul>
+    <p>Tujuannya adalah untuk merancang strategi yang fleksibel dan tangguh, agar kita siap menghadapi masa depan apa pun yang terjadi.</p>
+            </div>
+            <div class="actions">
+              <button class="btn" id="to-scenarios">Next</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 2: 4 SKENARIO -->
+      <section class="page" id="page-scenarios">
+        <div class="qwrap">
+          <h3 class="qtitle">4 Skenario Menuju Kabupaten Lestari</h3>
+          <p class="qtitle">Dari proses foresight, perencana di 9 Kabupaten Lingkar Temu Kabupaten Lestari memetakan empat kemungkinan masa depan berdasarkan dua sumbu:<strong> (1) Arah Pengelolaan Lingkungan dan (2) Konsistensi Kebijakan Pemerintah.</strong></p>
+          <div class="grid cols-4" style="margin-top:14px">
+            <article class="scenario">
+              <img src="gambar1.jpeg" alt="Skenario Lestari / Edelweis" />
+              <div class="body">
+                <h4>1) LESTARI / EDELWEIS</h4>
+                <p>Skenario ideal: kebijakan yang konsisten selaras dengan pengelolaan berkelanjutan. Ekonomi, ekologi, dan kesejahteraan sosial tumbuh harmonis; kabupaten menjadi contoh pembangunan hijau.Di skenario ini, ekonomi, ekologi, dan kesejahteraan sosial tumbuh bersama secara harmonis.</p>
+              </div>
+            </article>
+            <article class="scenario">
+              <img src="gambar2.jpeg" alt="Skenario Ironi / Raflesia" />
+              <div class="body">
+                <h4>2) IRONI / RAFLESIA</h4>
+                <p>Ini adalah skenario ironis di mana masyarakat memiliki kesadaran lingkungan yang tinggi, namun pemangku kebijakan lemah dan kebijakannya tidak konsisten. Inisiatif pelestarian justru banyak digerakkan oleh komunitas secara swadaya, seringkali dalam kondisi ketidakpastian hukum. Lingkungan terjaga bukan karena kebijakan yang kuat, melainkan karena kekuatan dan kepedulian warganya.
+</p>
+              </div>
+            </article>
+            <article class="scenario">
+              <img src="gambar3.jpeg" alt="Skenario Simpati / Mawar" />
+              <div class="body">
+                <h4>3) SIMPATI / MAWAR</h4>
+                <p>Ini adalah skenario di mana pemerintah sangat kuat dan konsisten, namun kebijakannya lebih berpihak pada eksploitasi sumber daya alam demi pertumbuhan ekonomi jangka pendek. Aturan mungkin berjalan dengan baik dan pembangunan masif terjadi, namun dengan mengorbankan kelestarian lingkungan dan seringkali hak-hak masyarakat. Kemajuan ekonomi tercapai, tapi dengan biaya ekologis yang sangat mahal.</p>
+              </div>
+            </article>
+            <article class="scenario">
+              <img src="gambar4.jpeg" alt="Skenario Harakiri / Kaktus" />
+              <div class="body">
+                <h4>4) HARAKIRI / KAKTUS</h4>
+                <p>Ini adalah skenario terburuk di mana kebijakan pemerintah yang tidak konsisten bertemu dengan pengelolaan lingkungan yang destruktif. Hasilnya adalah kerusakan lingkungan yang parah, bencana alam yang sering terjadi, penegakan hukum yang lumpuh, dan kemiskinan yang sulit ditangani. Di dunia ini, perencanaan gagal dan pemerintah lebih banyak menghabiskan waktu untuk menanggapi krisis yang silih berganti
+</p>
+              </div>
+            </article>
+          </div>
+          <div class="actions" style="margin-top:20px">
+            <button class="btn ghost" id="back-to-landing">Kembali</button>
+            <button class="btn" id="to-intro">Next</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 3: INTRO TO QUIZ -->
+      <section class="page" id="page-intro">
+        <div class="grid cols-2 qwrap">
+          <div>
+            <img src="gambar5.png" alt="Ilustrasi pengantar kuis" style="width:100%; height:800px; object-fit:contain; border-radius:18px" />
+          </div>
+          <div>
+            <h3 class="qtitle">Siap Memulai?</h3>
+            <p class="qtitle">Setiap orang punya gaya dan prioritas berbeda menghadapi masa depan. Melalui serangkaian dilema perencanaan, kuis ini membantu Anda menemukan "Tipe Perencana" Anda dalam membangun Kabupaten Lestari.</p>
+            <p class="qtitle"><strong>tombol di bawah untuk memulai dan temukan tipe perencana kamu!</strong></p>
+            <div class="actions">
+              <button class="btn ghost" id="back-to-scenarios">Kembali</button>
+              <button class="btn" id="startBtn">Mulai foresight</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TEMPLATE FOR QUESTIONS (PAGE 4 – 11) -->
+      <section class="page" id="page-q1"></section>
+      <section class="page" id="page-q2"></section>
+      <section class="page" id="page-q3"></section>
+      <section class="page" id="page-q4"></section>
+      <section class="page" id="page-q5"></section>
+      <section class="page" id="page-q6"></section>
+      <section class="page" id="page-q7"></section>
+      <section class="page" id="page-q8"></section>
+
+      <!-- PAGE 12: RESULT -->
+      <section class="page" id="page-result">
+        <div class="qwrap result">
+          <img id="result-image" src="" alt="Gambar hasil" />
+          <div>
+            <div class="qno">Hasil Kuis</div>
+            <div class="rtype" id="result-title">Tipe karaktermu</div>
+            <p class="rdesc" id="result-desc"></p>
+            <div class="rextra" id="result-extra"></div>
+            <div class="actions" style="margin-top:16px">
+              <button class="btn" id="retryBtn">Ulangi</button>
+              <button class="btn secondary" id="printBtn">Cetak / Simpan PDF</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      © <span id="yy"></span> — LTKL.
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('yy').textContent = new Date().getFullYear();
+
+    // --- CONTENT ---
+    const QUESTIONS = [
+      {
+        id: 'q1',
+        title: '1. Kalau kamu jadi pemimpin daerah, hal pertama yang paling pengen kamu benahi adalah…',
+        options: {
+          A: 'Kesejahteraan lewat ekonomi hijau & pelestarian alam.',
+          B: 'Bikin aturan yang jelas biar komunitas dan masyarakat bisa jalan tanpa hambatan.',
+          C: 'Percepatan investasi & pembangunan infrastruktur besar.',
+          D: 'Siaga darurat: cegah bencana, tangani krisis dulu.'
+        }
+      },
+      {
+        id: 'q2',
+        title: '2. Cara kamu melihat isu lingkungan adalah…',
+        options: {
+          A: 'Investasi masa depan, harus dikelola berkelanjutan.',
+          B: 'Tanggung jawab bersama, meski sering pemerintahnya nggak konsisten.',
+          C: 'Penting, tapi jangan sampai menghambat pertumbuhan ekonomi.',
+          D: 'Sesuatu yang sering jadi sumber masalah besar, harus cepat diatasi.'
+        }
+      },
+      {
+        id: 'q3',
+        title: '3. Kalau ada konflik lahan antara masyarakat dan perusahaan, sikapmu?',
+        options: {
+          A: 'Mediasi, cari solusi yang jaga alam sekaligus sejahterakan rakyat.',
+          B: 'Dukung warga, karena mereka sering lebih peduli daripada pemerintah.',
+          C: 'Pastikan ada aturan main yang jelas, tapi pembangunan tetap jalan.',
+          D: 'Fokus redam konflik dulu biar nggak chaos.'
+        }
+      },
+      {
+        id: 'q4',
+        title: '4. Menurutmu, apa tanda kemajuan paling penting?',
+        options: {
+          A: 'Masyarakat sehat, miskin berkurang, budaya lokal tetap hidup.',
+          B: 'Rakyat bisa mandiri walau pemerintah lemah.',
+          C: 'Ekonomi tumbuh pesat, proyek-proyek besar jalan.',
+          D: 'Masyarakat selamat dari bencana & punya akses dasar.'
+        }
+      },
+      {
+        id: 'q5',
+        title: '5. Kalau kamu punya dana besar, akan dipakai untuk…',
+        options: {
+          A: 'Investasi hijau, ekowisata, dan UMKM lokal.',
+          B: 'Perkuat komunitas dan program swadaya masyarakat.',
+          C: 'Kawasan industri, food estate, atau infrastruktur strategis.',
+          D: 'Restorasi lahan rusak, tanggap darurat bencana.'
+        }
+      },
+      {
+        id: 'q6',
+        title: '6. Tantangan terbesar menurutmu dalam pembangunan daerah adalah…',
+        options: {
+          A: 'Menjaga konsistensi kebijakan supaya berkelanjutan.',
+          B: 'Korupsi, kepentingan politik, dan kebijakan plin-plan.',
+          C: 'Menyeimbangkan pertumbuhan ekonomi dengan dampak sosial.',
+          D: 'Kerusakan alam parah & lemahnya penegakan hukum.'
+        }
+      },
+      {
+        id: 'q7',
+        title: '7. Kalau ada demo masyarakat soal lingkungan, kamu akan…',
+        options: {
+          A: 'Dengarkan & libatkan mereka dalam kebijakan.',
+          B: 'Ikut mendorong aksi masyarakat biar suaranya makin kuat.',
+          C: 'Klarifikasi aturan & jelaskan manfaat ekonomi yang sedang dibangun.',
+          D: 'Turun tangan langsung untuk cegah konflik meluas.'
+        }
+      },
+      {
+        id: 'q8',
+        title: '8. Visi jangka panjangmu untuk kabupaten adalah…',
+        options: {
+          A: 'Kabupaten sejahtera, hijau, dan jadi contoh global.',
+          B: 'Kabupaten mandiri, warganya solid walau pemerintah sering kacau.',
+          C: 'Kabupaten jadi pusat ekonomi besar, meski alam harus dikompromi.',
+          D: 'Kabupaten bertahan hidup di tengah krisis, sedikit demi sedikit pulih.'
+        }
+      }
+    ];
+
+    // gambar per soal sesuai permintaan (p1, p2, p3, p5..p9)
+    const QUESTION_IMAGES = [
+      'pertanyaan1.webp',
+      'pertanyaan2.webp',
+      'pertanyaan3.webp',
+      'pertanyaan4.webp',
+      'pertanyaan5.webp',
+      'pertanyaan6.webp',
+      'pertanyaan7.webp',
+      'pertanyaan8.webp'
+    ];
+
+    const RESULT_CONTENT = {
+      A: {
+        title: 'Arsitek Lestari 🌱',
+        desc: 'kamu adalah seorang Arsitek Lestari. Kamu melihat masa depan sebagai investasi jangka panjang. Prioritas utamamu adalah menciptakan pembangunan yang harmonis antara kemajuan ekonomi, kelestarian lingkungan, dan kesejahteraan sosial. Kamu percaya bahwa pertumbuhan harus berkelanjutan, di mana alam dan masyarakat menjadi fondasi utama.',
+        extra: `Anda secara alami merancang <strong>Skenario Lestari</strong>. Namun perencana yang tangguh juga siap pada kemungkinan terburuk (<em>Ironi</em>). Rencana Anda sebaiknya mencakup:
+          <ul>
+            <li><strong>Penguatan Komunitas:</strong> Memberdayakan masyarakat agar program pelestarian berjalan mandiri.</li>
+            <li><strong>Advokasi Kebijakan:</strong> Menekan pemerintah kembali ke kebijakan yang konsisten.</li>
+            <li><strong>Kemitraan Alternatif:</strong> Beraliansi dengan sektor swasta/LSM sebagai penyeimbang ketika pemerintah lemah.</li>
+          </ul>`
+      },
+      B: {
+        title: 'Penjaga Benteng 🛡️',
+        desc: 'kamu adalah seorang Penjaga Benteng. Kamu berfokus pada kekuatan dan kemandirian masyarakat. Solusi terbaik menurutmu datang dari akar rumput—tujuanmu memberdayakan komunitas agar mandiri dan tangguh, terlepas dari kebijakan pemerintah yang sering berubah.',
+        extra: `Kekuatan Anda tampak pada <strong>Skenario Ironi</strong>. Namun jika muncul pemerintah kuat pro-eksploitasi (<em>Simpati</em>), siapkan:
+          <ul>
+            <li><strong>Dialog & Negosiasi:</strong> Menggeser protes menjadi dialog berbasis data nilai ekonomi pelestarian.</li>
+            <li><strong>Kepatuhan Cerdas:</strong> Pastikan payung hukum (mis. Perhutanan Sosial) agar inisiatif tak mudah digusur.</li>
+            <li><strong>Pengawasan Partisipatif:</strong> Kawal implementasi kebijakan (AMDAL, dll.) agar sesuai aturan.</li>
+          </ul>`
+      },
+      C: {
+        title: 'Inovator Pragmatis ⚙️',
+        desc: 'kamu adalah seorang Inovator Pragmatis. Kamu berorientasi pada hasil nyata dan pertumbuhan ekonomi yang cepat melalui investasi, infrastruktur, dan inovasi. Aturan jelas penting, namun tidak boleh menghambat kemajuan signifikan.',
+        extra: `Anda ahli mengeksekusi <strong>Skenario Simpati</strong>. Jika fokus eksploitasi memicu krisis (<em>Harakiri</em>), rencanakan:
+          <ul>
+            <li><strong>Mitigasi Bencana:</strong> Sistem peringatan dini dan jalur evakuasi untuk risiko lingkungan.</li>
+            <li><strong>Diversifikasi Ekonomi:</strong> Kembangkan sektor hijau sebagai bantalan ketika sektor utama goyah.</li>
+            <li><strong>Restorasi Lingkungan:</strong> Sisihkan sebagian keuntungan untuk rehabilitasi lahan kritis.</li>
+          </ul>`
+      },
+      D: {
+        title: 'Pemadam Kebakaran 🔥',
+        desc: 'kamu adalah seorang Pemadam Kebakaran. Instingmu kuat untuk bertindak cepat pada masalah paling mendesak. Fokusmu pada kesiapsiagaan dan penanganan krisis demi keselamatan dan kebutuhan dasar masyarakat.',
+        extra: `Anda sangat tanggap dalam <strong>Skenario Harakiri</strong>. Jika kondisi membaik menuju pemerintah konsisten pro-lingkungan (<em>Lestari</em>), siapkan:
+          <ul>
+            <li><strong>Transformasi Reaktif → Proaktif:</strong> Ubah fokus dari penanganan menjadi pencegahan lewat rehabilitasi.</li>
+            <li><strong>Pelembagaan Inisiatif:</strong> Jadikan inisiatif darurat yang berhasil sebagai program permanen.</li>
+            <li><strong>Kontribusi Kebijakan:</strong> Rumuskan rekomendasi berbasis pengalaman lapangan agar krisis tak berulang.</li>
+          </ul>`
+      }
+    };
+
+    // 3 gambar random per tipe (ganti link sesuai aset Anda)
+    const RESULT_IMAGES = {
+      A: ['arsitek lestari.webp','arsitek lestari2.webp','arsitek lestari3.webp'],
+      B: ['penjagabenteng.webp','penjagabenteng2.webp','penjagabenteng3.webp'],
+      C: ['inovatorpragmatis.webp','inovatorpragmatis2.webp','inovatorpragmatis3.webp'],
+      D: ['pemadamkebakaran.webp','pemadamkebakaran2.webp','pemadamkebakaran3.webp']
+    };
+
+    // --- BUILD QUESTION PAGES ---
+    QUESTIONS.forEach((q, idx) => {
+      const page = document.getElementById(`page-q${idx+1}`);
+      page.innerHTML = `
+        <div class="qwrap qgrid">
+          <div>
+            <div class="qhead">
+              <div class="qno">Pertanyaan ${idx+1} / ${QUESTIONS.length}</div>
+            </div>
+            <h3 class="qtitle">${q.title}</h3>
+            <div class="options" role="radiogroup" aria-label="${q.title}">
+              ${Object.entries(q.options).map(([k,v]) => `
+                <label class="opt">
+                  <input type="radio" name="${q.id}" value="${k}" aria-label="${k}. ${v}">
+                  <div class="alpha">${k}</div>
+                  <div class="otxt">${v}</div>
+                </label>
+              `).join('')}
+            </div>
+            <div class="nav">
+              <button class="btn ghost" data-back="${idx}">${idx===0? 'Kembali' : 'Kembali'}</button>
+              <button class="btn" data-next="${idx+2}">${idx === QUESTIONS.length-1 ? 'Lihat Hasil' : 'Next'}</button>
+            </div>
+          </div>
+          <div>
+            <img src="${QUESTION_IMAGES[idx]}" alt="Ilustrasi pertanyaan ${idx+1}" style="width:100%; max-width:1000px; height:800px; object-fit:contain; border-radius:18px; padding-left:30px;" />
+          </div>
+        </div>`;
+    });
+
+    // --- NAVIGATION HELPERS ---
+    const pages = Array.from(document.querySelectorAll('.page'));
+    function go(id){
+      pages.forEach(p=>p.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+
+    // Landing → Scenarios → Intro
+    document.getElementById('to-scenarios').addEventListener('click', () => go('page-scenarios'));
+    document.getElementById('back-to-landing').addEventListener('click', () => go('page-landing'));
+    document.getElementById('to-intro').addEventListener('click', () => go('page-intro'));
+    document.getElementById('back-to-scenarios').addEventListener('click', () => go('page-scenarios'));
+
+    // Start Quiz → Q1
+    document.getElementById('startBtn').addEventListener('click', () => go('page-q1'));
+
+    // Back/Next inside questions
+    document.querySelectorAll('[data-back]').forEach(btn=>{
+      btn.addEventListener('click', e=>{
+        const idx = parseInt(btn.getAttribute('data-back'),10);
+        if(idx<=0){ go('page-intro'); } else { go(`page-q${idx}`); }
+      });
+    });
+
+    document.querySelectorAll('[data-next]').forEach(btn=>{
+      btn.addEventListener('click', e=>{
+        const target = btn.getAttribute('data-next');
+        const container = btn.closest('.page');
+        const input = container.querySelector('input[type="radio"]:checked');
+        if(!input){
+          // simple inline nudge
+          btn.animate([
+            { transform:'translateX(0)' },
+            { transform:'translateX(-4px)' },
+            { transform:'translateX(4px)' },
+            { transform:'translateX(0)' }
+          ], { duration:180, iterations:1 });
+          return;
+        }
+        if(target === String(QUESTIONS.length+1)){
+          showResult();
+        } else {
+          go(`page-q${target}`);
+        }
+      });
+    });
+
+    // --- RESULT LOGIC ---
+    function tally(){
+      const counts = {A:0,B:0,C:0,D:0};
+      QUESTIONS.forEach(q=>{
+        const selected = document.querySelector(`input[name="${q.id}"]:checked`);
+        if(selected){ counts[selected.value]++; }
+      });
+      return counts;
+    }
+
+    function winner(counts){
+      const order = ['A','B','C','D']; // tie-breaker priority A > B > C > D
+      let best = 'A', bestVal = -1;
+      order.forEach(k=>{ if(counts[k] > bestVal){ bestVal = counts[k]; best = k; } });
+      return best;
+    }
+
+    function showResult(){
+      const counts = tally();
+      const key = winner(counts);
+      const {title, desc, extra} = RESULT_CONTENT[key];
+      const imgs = RESULT_IMAGES[key];
+      const rand = imgs[Math.floor(Math.random()*imgs.length)];
+
+      document.getElementById('result-title').textContent = `Tipe karaktermu adalah: ${title}`;
+      document.getElementById('result-desc').textContent = desc;
+      document.getElementById('result-extra').innerHTML = extra;
+
+      const img = document.getElementById('result-image');
+      img.src = rand; img.alt = title;
+
+      go('page-result');
+    }
+
+    document.getElementById('retryBtn').addEventListener('click', ()=>{
+      // reset answers
+      document.querySelectorAll('input[type="radio"]').forEach(i=> i.checked=false);
+      go('page-landing');
+    });
+    document.getElementById('printBtn').addEventListener('click', ()=> window.print());
+  </script>
+</body>
+</html>
